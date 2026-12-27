@@ -1,0 +1,9 @@
+What is moongose?
+Moongose is a ORM (Object-Relational Mapping) library for MongoDB and Node.js.
+
+It provides a straightforward, schema-based solution to model application data,
+allowing developers to define schemas for their data models and interact with MongoDB
+using JavaScript objects.
+
+Moongose simplifies the process of querying, validating,
+and managing data in MongoDB, making it easier to work with the database in a Node.js environment.
