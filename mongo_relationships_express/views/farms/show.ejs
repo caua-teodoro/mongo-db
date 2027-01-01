@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Details</title>
+</head>
+<body>
+    <h1>Name: <%= farm.name  %></h1>
+    <h2>City: <%= farm.city  %></h2>
+    <h2>Email: <%= farm.email  %></h2>
+    <h3>ID: <%= farm._id %></h3>
+
+    <h3>Products</h3>
+    <ul>
+        <% for (let p of farm.products) {%>
+            <li><%= p.name %> <a href="/products/<%=p._id%>">details</a></li>
+        <%}%>
+    </ul>
+
+    
+   <form action="/farms/<%=farm._id%>/?_method=DELETE" method="post">
+    <button>DELETE</button>
+   </form>
+
+   
+   <p>
+        <a href="/farms/<%= farm._id %>/products/new">Add Product</a>
+   </p>
+   <p>
+        <a href="/farms/<%= farm._id %>/edit">Edit</a>
+   </p>
+   
+
+</body>
+</html>

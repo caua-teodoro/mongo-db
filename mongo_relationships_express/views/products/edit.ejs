@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit</title>
+</head>
+
+<body>
+
+    <form action="/products/<%=product.id%>/?_method=PATCH" method="post">
+        <input type="text" name="name" id="name" placeholder="name" value="<%= product.name %>">
+        <input type="text" name="price" id="price" placeholder="price" value="<%= product.price %>">
+
+        <br>
+
+        <fieldset>
+            <legend>Select a category:</legend>
+
+            <% const opt=['fruit', 'vegetable' , 'dairy' ];
+             const remainingOpt=product && product.category ? opt.filter(item=> item !== product.category): opt;%>
+
+                <div>
+                    <input type="radio" id="<%=product.category%>" name="category" value="<%=product.category%>" checked />
+                    <label for="<%= product.category %>"><%= product.category %></label>
+                </div>
+                <% for (let c of remainingOpt) { %>
+                    <div>
+                        <input type="radio" id=<%=c%> name="category" value=<%=c%> />
+                        <label for=<%= c %>><%= c %></label>
+                    </div>
+                <% } %>
+        </fieldset>
+
+        <br>
+        <button type="submit">Save</button>
+    </form>
+
+</body>
+
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Details</title>
+</head>
+<body>
+    <h1>Name: <%= product.name  %></h1>
+    <h2>Farm: <%= product.farm.name  %></h2>
+    <h2>Price: <%= product.price  %></h2>
+    <h3>Category: <a href="/products?category=<%=product.category%>"><%=product.category%></a></h3>
+    <h3>ID: <%= product._id %></h3>
+    
+   <form action="/products/<%=product._id%>/?_method=DELETE" method="post">
+    <button>DELETE</button>
+   </form>
+
+   <a href="/products/<%= product._id %>/edit">Edit</a>
+</body>
+</html>
